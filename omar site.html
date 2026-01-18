@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Omar Pro Max | الاحترافية في قطع غيار الهواتف</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --main-gold: #c5a059; /* لون ذهبي خفيف للفخامة */
+            --royal-blue: #1a73e8;
+            --dark-deep: #050505;
+            --dark-card: #111111;
+            --text-main: #ffffff;
+            --text-dim: #a0a0a0;
+            --grad: linear-gradient(135deg, #1a73e8 0%, #00d2ff 100%);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: var(--dark-deep);
+            color: var(--text-main);
+            overflow-x: hidden;
+        }
+
+        /* شريط التنقل الاحترافي */
+        header {
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(0,0,0,0.8);
+            backdrop-filter: blur(15px);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 2000;
+            border-bottom: 1px solid #222;
+        }
+
+        .logo { font-size: 28px; font-weight: 900; letter-spacing: 1px; }
+        .logo span { color: var(--royal-blue); }
+
+        nav ul { display: flex; list-style: none; gap: 30px; }
+        nav a { color: var(--text-main); text-decoration: none; font-weight: 600; font-size: 15px; transition: 0.3s; }
+        nav a:hover { color: var(--royal-blue); }
+
+        /* قسم الواجهة العملاق (Hero Section) */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.8)),
+                        url('https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?q=80&w=1494&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 0 10%;
+        }
+
+        .hero-content h1 { font-size: 4.5rem; font-weight: 900; margin-bottom: 20px; line-height: 1.1; }
+        .hero-content h1 span { background: var(--grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .hero-content p { font-size: 1.4rem; color: var(--text-dim); max-width: 800px; margin: 0 auto 30px; }
+
+        .cta-buttons { display: flex; gap: 20px; justify-content: center; }
+        .btn-primary { background: var(--grad); color: white; padding: 15px 40px; border-radius: 50px; text-decoration: none; font-weight: 700; transition: 0.4s; }
+        .btn-secondary { border: 2px solid white; color: white; padding: 15px 40px; border-radius: 50px; text-decoration: none; font-weight: 700; transition: 0.4s; }
+        .btn-primary:hover { transform: scale(1.05); box-shadow: 0 10px 20px rgba(26, 115, 232, 0.4); }
+
+        /* قسم الإحصائيات (Counter) */
+        .stats { padding: 60px 8%; background: #0a0a0a; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 30px; text-align: center; }
+        .stat-item h3 { font-size: 3rem; color: var(--royal-blue); margin-bottom: 5px; }
+        .stat-item p { color: var(--text-dim); font-weight: bold; }
+
+        /* قسم المميزات */
+        .features { padding: 100px 8%; }
+        .section-header { text-align: center; margin-bottom: 60px; }
+        .section-header h2 { font-size: 3rem; margin-bottom: 15px; }
+        .section-header div { width: 80px; height: 4px; background: var(--royal-blue); margin: 0 auto; }
+
+        .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 40px; }
+        .f-card { background: var(--dark-card); padding: 40px; border-radius: 20px; border: 1px solid #222; transition: 0.3s; }
+        .f-card i { font-size: 40px; color: var(--royal-blue); margin-bottom: 20px; }
+        .f-card:hover { border-color: var(--royal-blue); background: #161616; }
+
+        /* قسم المنتجات (Pro Gallery) */
+        .products { padding: 100px 8%; background: #080808; }
+        .prod-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 30px; }
+        .prod-card { background: var(--dark-deep); border-radius: 25px; overflow: hidden; position: relative; border: 1px solid #111; transition: 0.5s; }
+        .prod-card:hover { transform: translateY(-15px); border-color: var(--royal-blue); }
+        .prod-img { width: 100%; height: 280px; object-fit: cover; }
+        .prod-overlay { padding: 25px; }
+        .price-tag { color: var(--royal-blue); font-size: 1.5rem; font-weight: 900; margin: 10px 0; display: block; }
+
+        /* الأسئلة الشائعة (FAQ) */
+        .faq { padding: 100px 15%; background: var(--dark-deep); }
+        .faq-item { background: var(--dark-card); margin-bottom: 15px; padding: 20px; border-radius: 10px; cursor: pointer; border-right: 4px solid var(--royal-blue); }
+        .faq-item h4 { margin-bottom: 10px; color: var(--royal-blue); }
+
+        /* تذييل الصفحة (Mega Footer) */
+        footer { padding: 100px 8% 50px; background: #000; border-top: 1px solid #222; }
+        .footer-main { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 50px; margin-bottom: 60px; }
+        .footer-about h2 { margin-bottom: 20px; }
+        .footer-links h4 { margin-bottom: 25px; color: var(--royal-blue); }
+        .footer-links ul { list-style: none; }
+        .footer-links li { margin-bottom: 15px; }
+        .footer-links a { color: var(--text-dim); text-decoration: none; transition: 0.3s; }
+        .footer-links a:hover { color: white; padding-right: 10px; }
+
+        .contact-pill { display: flex; align-items: center; gap: 15px; background: #111; padding: 15px; border-radius: 10px; margin-bottom: 15px; }
+        .contact-pill i { color: var(--royal-blue); font-size: 20px; }
+
+        .whatsapp-float { position: fixed; bottom: 30px; right: 30px; background: #25d366; width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 30px; color: white; box-shadow: 0 10px 20px rgba(0,0,0,0.3); z-index: 5000; transition: 0.3s; }
+        .whatsapp-float:hover { transform: scale(1.1); }
+
+        @media (max-width: 992px) {
+            .footer-main { grid-template-columns: 1fr 1fr; }
+            .hero-content h1 { font-size: 3rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <a href="https://wa.me/212639929362" class="whatsapp-float"><i class="fab fa-whatsapp"></i></a>
+
+    <header>
+        <a href="#" class="logo">OMAR<span>PRO</span></a>
+        <nav>
+            <ul>
+                <li><a href="#hero">الرئيسية</a></li>
+                <li><a href="#features">لماذا نحن</a></li>
+                <li><a href="#products">الكتالوج</a></li>
+                <li><a href="#faq">الأسئلة</a></li>
+                <li><a href="#contact">اتصل بنا</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero" id="hero">
+        <div class="hero-content">
+            <h1>قطع غيار الهواتف<br><span>بمعايير عالمية</span></h1>
+            <p>شركة عمر الرائدة في توريد قطع الغيار الأصلية وإكسسوارات الهواتف في منطقة تارودانت والمغرب.</p>
+            <div class="cta-buttons">
+                <a href="#products" class="btn-primary">ابدأ التسوق</a>
+                <a href="#contact" class="btn-secondary">تحدث مع خبير</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="stats">
+        <div class="stat-item"><h3>+10k</h3><p>قطعة مبيعة</p></div>
+        <div class="stat-item"><h3>+5k</h3><p>زبون سعيد</p></div>
+        <div class="stat-item"><h3>+8</h3><p>سنوات خبرة</p></div>
+        <div class="stat-item"><h3>100%</h3><p>ضمان الجودة</p></div>
+    </section>
+
+    <section class="features" id="features">
+        <div class="section-header">
+            <h2>لماذا شركة عمر؟</h2>
+            <div></div>
+        </div>
+        <div class="features-grid">
+            <div class="f-card">
+                <i class="fas fa-check-circle"></i>
+                <h3>جودة أصلية</h3>
+                <p>جميع قطع الغيار لدينا تخضع لفحص دقيق قبل البيع لضمان أعلى أداء لهاتفك.</p>
+            </div>
+            <div class="f-card">
+                <i class="fas fa-truck"></i>
+                <h3>توصيل سريع</h3>
+                <p>نوفر خدمة التوصيل إلى جميع أحياء تارودانت وخارجها في وقت قياسي.</p>
+            </div>
+            <div class="f-card">
+                <i class="fas fa-tools"></i>
+                <h3>دعم فني</h3>
+                <p>فريقنا من المبرمجين والتقنيين جاهز للإجابة على استفسارات الصيانة الخاصة بك.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="products" id="products">
+        <div class="section-header">
+            <h2>كتالوج المنتجات المميزة</h2>
+            <div></div>
+        </div>
+        <div class="prod-grid">
+            <div class="prod-card">
+                <img src="https://images.unsplash.com/photo-1596524430615-b46475ddff6e?q=80&w=600" class="prod-img">
+                <div class="prod-overlay">
+                    <h3>شاشات OLED الأصلية</h3>
+                    <p>متوفرة لـ iPhone 14, 13, 12 وجميع فئات Samsung Ultra.</p>
+                    <span class="price-tag">ابتداءً من 250 DH</span>
+                    <a href="https://wa.me/212639929362" class="btn-primary" style="display:block; text-align:center;">اطلب الآن</a>
+                </div>
+            </div>
+            <div class="prod-card">
+                <img src="https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?q=80&w=600" class="prod-img">
+                <div class="prod-overlay">
+                    <h3>بطاريات بسعة 100%</h3>
+                    <p>بطاريات ليثيوم بضمان سنة كاملة ضد الانتفاخ أو نقص الشحن.</p>
+                    <span class="price-tag">ابتداءً من 120 DH</span>
+                    <a href="https://wa.me/212639929362" class="btn-primary" style="display:block; text-align:center;">اطلب الآن</a>
+                </div>
+            </div>
+            <div class="prod-card">
+                <img src="https://images.unsplash.com/photo-1551817419-db2f8a32b07e?q=80&w=600" class="prod-img">
+                <div class="prod-overlay">
+                    <h3>منافذ وكابلات شحن</h3>
+                    <p>كابلات تدعم الشحن السريع ونقل البيانات الفوري.</p>
+                    <span class="price-tag">ابتداءً من 50 DH</span>
+                    <a href="https://wa.me/212639929362" class="btn-primary" style="display:block; text-align:center;">اطلب الآن</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="faq" id="faq">
+        <div class="section-header">
+            <h2>الأسئلة الشائعة</h2>
+            <div></div>
+        </div>
+        <div class="faq-item">
+            <h4>هل القطع أصلية؟</h4>
+            <p>نعم، نوفر قطعاً أصلية (Original) وقطعاً ذات جودة عالية (High Copy) حسب طلب الزبون مع توضيح الفرق.</p>
+        </div>
+        <div class="faq-item">
+            <h4>هل يوجد ضمان؟</h4>
+            <p>بالتأكيد، جميع القطع المباعة من شركة عمر تأتي مع ضمان تشغيل وضمان استبدال في حال وجود عيب مصنعي.</p>
+        </div>
+        <div class="faq-item">
+            <h4>أين يقع المحل؟</h4>
+            <p>نحن نتواجد في قلب تارودانت، حي المحيطة 77، ونرحب بزيارتكم في أي وقت.</p>
+        </div>
+    </section>
+
+    <footer id="contact">
+        <div class="footer-main">
+            <div class="footer-about">
+                <h2 class="logo">OMAR<span>PRO</span></h2>
+                <p style="color:var(--text-dim)">الشريك الموثوق لكل تقني صيانة وكل صاحب محل هواتف في المغرب. نتميز بالدقة، السرعة، والجودة العالية.</p>
+            </div>
+            <div class="footer-links">
+                <h4>روابط سريعة</h4>
+                <ul>
+                    <li><a href="#hero">الرئيسية</a></li>
+                    <li><a href="#products">المنتجات</a></li>
+                    <li><a href="#faq">الأسئلة الشائعة</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>خدماتنا</h4>
+                <ul>
+                    <li><a href="#">بيع بالجملة</a></li>
+                    <li><a href="#">صيانة احترافية</a></li>
+                    <li><a href="#">شحن للمدن الأخرى</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>معلومات الاتصال</h4>
+                <div class="contact-pill"><i class="fas fa-phone"></i><span>0639929362</span></div>
+                <div class="contact-pill"><i class="fas fa-envelope"></i><span>mouissomar34@gmail.com</span></div>
+                <div class="contact-pill"><i class="fas fa-map-marker-alt"></i><span>Taroudant, Mhaita 77</span></div>
+            </div>
+        </div>
+        <div class="bottom-bar">
+            جميع الحقوق محفوظة &copy; 2026 شركة عمر لقطع الغيار - تم التصميم باحترافية
+        </div>
+    </footer>
+
+</body>
+</html>
